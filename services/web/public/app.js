@@ -878,7 +878,11 @@
     route();
   }
 
-  window.addEventListener('hashchange', route);
+  // When a new version of Same Moon arrives, the page on screen is still the
+  // old one. Switch to the new one at the next change of screen, never in the
+  // middle of a story.
+  let updateReady = false;
+  window.addEventListener('hashchange', () => (updateReady ? location.reload() : route()));
   const offline = document.getElementById('offline');
   const netState = () => { offline.hidden = navigator.onLine; };
   window.addEventListener('online', netState);
@@ -886,6 +890,11 @@
   netState();
 
   if ('serviceWorker' in navigator) {
+    let hadWorker = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadWorker) updateReady = true;
+      hadWorker = true;
+    });
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   }
 

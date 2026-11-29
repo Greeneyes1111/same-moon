@@ -28,7 +28,9 @@ self.addEventListener('install', (event) => {
     // A phone that has never had Same Moon has no app shell kept yet.
     const firstTime = !(await caches.keys()).some((k) => k.startsWith('shell-'));
     const shell = await caches.open(SHELL);
-    await shell.addAll(SHELL_FILES);
+    // Fetch past the browser's own cache, so a new version never keeps an
+    // hour-old copy of the app.
+    await shell.addAll(SHELL_FILES.map((f) => new Request(new URL(f, self.location.origin), { cache: 'reload' })));
     await keepLibrary(firstTime).catch(() => {});
     await self.skipWaiting();
   })());
