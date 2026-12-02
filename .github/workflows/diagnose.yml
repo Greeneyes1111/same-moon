@@ -1,0 +1,56 @@
+# Manual health check for the story idea pipeline. Prints only times, status
+# codes and counts: nothing anyone typed, no addresses.
+name: Diagnose story ideas
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: Send one clearly marked test idea through the live form
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: same-moon-stories
+      REGION: europe-west1
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          project_id: same-moon-stories
+          workload_identity_provider: projects/499926794406/locations/global/workloadIdentityPools/github/providers/github
+          service_account: sm-deployer@same-moon-stories.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Send a test idea
+        if: ${{ inputs.send_test }}
+        run: |
+          curl -sS -o /dev/null -w 'POST /api/ideas -> HTTP %{http_code}\n' -X POST https://samemoon.world/api/ideas \
+            -H 'content-type: application/json' \
+            --data '{"idea":"TEST from Claude checking the email alert. Please delete.","langs":["en"],"name":"Claude test","email":"","adult":true,"consent":true,"pageLang":"en"}'
+          sleep 90
+      - name: Requests to the idea form (last 3 days)
+        run: |
+          gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" AND httpRequest.requestUrl:"/api/ideas"' \
+            --project "$PROJECT" --freshness=3d --limit=50 --format='table(timestamp,httpRequest.requestMethod,httpRequest.status)'
+      - name: Ideas logged as received (last 3 days)
+        run: |
+          gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" AND jsonPayload.message="story idea received"' \
+            --project "$PROJECT" --freshness=3d --limit=50 --format='value(timestamp)'
+      - name: Ideas stored
+        run: |
+          B=$(gcloud run services describe web --region "$REGION" --project "$PROJECT" --format=json | python3 -c "import json,sys;e=json.load(sys.stdin)['spec']['template']['spec']['containers'][0]['env'];print([x['value'] for x in e if x['name']=='BUCKET_STATE'][0])")
+          for d in new read; do echo "ideas/$d: $(gcloud storage ls "gs://$B/ideas/$d/" 2>/dev/null | wc -l) file(s)"; done
+          gcloud storage ls "gs://$B/ideas/new/" 2>/dev/null | sed -E 's#.*/ideas/new/([0-9T-]+Z?).*#  new idea at \1#' | tail -20
+      - name: Alert set-up
+        run: |
+          curl -sS -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+            "https://monitoring.googleapis.com/v3/projects/$PROJECT/alertPolicies" |
+            python3 -c "import json,sys;[print('alert:',p['displayName'],'| enabled:',p.get('enabled'),'| channels:',len(p.get('notificationChannels',[]))) for p in json.load(sys.stdin).get('alertPolicies',[])]"
+          curl -sS -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+            "https://monitoring.googleapis.com/v3/projects/$PROJECT/notificationChannels" |
+            python3 -c "import json,sys;[print('channel:',c['type'],'| enabled:',c.get('enabled'),'| verification:',c.get('verificationStatus','n/a')) for c in json.load(sys.stdin).get('notificationChannels',[])]"
