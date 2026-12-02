@@ -294,8 +294,11 @@ export function createServer({ store = makeStore(), stories = loadStories(), cou
       if (body.adult !== true || body.consent !== true) return json(res, 400, { error: 'needBoxes' });
       const idea = cleanText(body.idea, 3000);
       if (idea.length < 10) return json(res, 400, { error: 'needIdea' });
+      const name = clean(body.name, 80);
+      if (!name) return json(res, 400, { error: 'needName' });
       const email = clean(body.email, 200);
-      if (email && !EMAIL.test(email)) return json(res, 400, { error: 'badEmail' });
+      if (!email) return json(res, 400, { error: 'needEmail' });
+      if (!EMAIL.test(email)) return json(res, 400, { error: 'badEmail' });
       const now = new Date();
       const id = crypto.randomUUID();
       const record = {
@@ -305,14 +308,14 @@ export function createServer({ store = makeStore(), stories = loadStories(), cou
         otherLang: clean(body.otherLang, 60),
         place: clean(body.place, 80),
         role: IDEA_ROLES.includes(body.role) ? body.role : '',
-        name: clean(body.name, 40),
+        name,
         email,
         pageLang: IDEA_LANGS.includes(body.pageLang) ? body.pageLang : '',
         receivedAt: now.toISOString(),
       };
       const key = `ideas/new/${now.toISOString().replace(/[:.]/g, '-')}-${id}.json`;
       await store.put('state', key, Buffer.from(JSON.stringify(record)), { contentType: 'application/json' });
-      log('INFO', 'story idea received');
+      log('INFO', 'story idea received', { event: 'idea' });
       return json(res, 200, { ok: true });
     }
 

@@ -44,7 +44,7 @@
           "When you have Wi-Fi, open a story and tap 'Save for offline'. It will then play with no internet and no data.",
           "To keep Same Moon on your phone like an app, open your browser menu and choose 'Add to Home screen'.",
         ]]],
-        ['Privacy', ['No accounts, no adverts and no tracking. We do not collect anything about you or your child. We only count totals, such as how many times each story is played, so we can see that Same Moon is helping. Saved stories stay on your phone.', 'If you send us a story idea, we keep only what you write in the form, and your email only if you give it, so we can reply. We never share it.']],
+        ['Privacy', ['No accounts, no adverts and no tracking. We do not collect anything about you or your child. We only count totals, such as how many times each story is played, so we can see that Same Moon is helping. Saved stories stay on your phone.', 'If you send us a story idea, we keep only what you write in the form, including your name and email so we can reply. We never share it.']],
         ['Safety', ['Every story, and every voice recording, is checked by a person before it appears here. The stories avoid frightening images.']],
         ['For teachers and organisations', ['Same Moon is free to use in classes, clubs and sessions, and free to share. The stories are not about any one country, so they work for children from anywhere.']],
         ['Lend your voice', ['Children often settle best to a voice that sounds like home. If you are 18 or over, you can record a story in your own language or accent.']],
@@ -69,10 +69,10 @@
       iLangs: 'Which languages should it be in?', iOther: 'Another language (optional)', iOtherPh: 'For example: Tigrinya',
       iPlace: 'Where are you, or the children you know? (optional)', iPlacePh: 'For example: Cairo',
       iRole: 'You are… (optional)', iRoles: [['parent', 'A parent or carer'], ['teacher', 'A teacher'], ['aid', 'An aid or support worker'], ['other', 'Something else']],
-      iName: 'Your first name (optional)', iEmail: 'Your email (optional, only if you would like a reply)',
+      iName: 'Your name', iEmail: 'Your email, so we can reply',
       iConsent: 'I agree that Same Moon can use my idea to write a story.',
       iSend: 'Send idea', iSentTitle: 'Thank you.', iSentText: 'We have your idea. A person reads every one.',
-      iNeedIdea: 'Please write your idea first.', iBadEmail: 'That email address does not look right. You can also leave it empty.',
+      iNeedIdea: 'Please write your idea first.', iNeedName: 'Please add your name.', iNeedEmail: 'Please add your email address.', iBadEmail: 'That email address does not look right.',
       iTooMany: 'Thank you for all your ideas. Please try again later.',
     },
     ar: {
@@ -113,7 +113,7 @@
           'حين يتوفّر الواي فاي، افتحوا الحكاية واضغطوا «احفظها للاستماع دون إنترنت». بعد ذلك ستعمل دون إنترنت ودون استهلاك بيانات.',
           'لإبقاء «القمر نفسه» على هاتفكم مثل التطبيق، افتحوا قائمة المتصفّح واختاروا «إضافة إلى الشاشة الرئيسية».',
         ]]],
-        ['الخصوصية', ['لا حسابات، ولا إعلانات، ولا تتبّع. نحن لا نجمع أي معلومات عنكم أو عن أطفالكم. نكتفي بإحصاء الأعداد الإجمالية، مثل عدد مرات الاستماع إلى كل حكاية، لنعرف إن كانت «القمر نفسه» مفيدة. والحكايات المحفوظة تبقى على هاتفكم.', 'إذا أرسلتم إلينا فكرة لحكاية، نحتفظ فقط بما تكتبونه في النموذج، وبالبريد الإلكتروني فقط إذا كتبتموه، لنتمكّن من الرد. ولا نشاركه مع أحد أبدًا.']],
+        ['الخصوصية', ['لا حسابات، ولا إعلانات، ولا تتبّع. نحن لا نجمع أي معلومات عنكم أو عن أطفالكم. نكتفي بإحصاء الأعداد الإجمالية، مثل عدد مرات الاستماع إلى كل حكاية، لنعرف إن كانت «القمر نفسه» مفيدة. والحكايات المحفوظة تبقى على هاتفكم.', 'إذا أرسلتم إلينا فكرة لحكاية، نحتفظ فقط بما تكتبونه في النموذج، ومنه الاسم والبريد الإلكتروني لنتمكّن من الرد. ولا نشاركه مع أحد أبدًا.']],
         ['الأمان', ['كل حكاية، وكل تسجيل صوتي، يراجعه شخص قبل أن يظهر هنا. والحكايات تتجنّب الصور المخيفة.']],
         ['للمعلّمين والمنظّمات', ['«القمر نفسه» مجانية للاستخدام في الصفوف والأندية والجلسات، ومجانية للمشاركة. الحكايات ليست عن بلد بعينه، فهي تناسب الأطفال من أي مكان.']],
         ['أعِرنا صوتك', ['كثيرًا ما يهدأ الأطفال أكثر مع صوت يشبه صوت البيت. إذا كان عمرك ١٨ عامًا أو أكثر، يمكنك تسجيل حكاية بلغتك أو بلهجتك.']],
@@ -138,10 +138,10 @@
       iLangs: 'بأي لغات تريدها؟', iOther: 'لغة أخرى (اختياري)', iOtherPh: 'مثلًا: التغرينية',
       iPlace: 'أين تعيش أنت أو الأطفال الذين تعرفهم؟ (اختياري)', iPlacePh: 'مثلًا: القاهرة',
       iRole: 'أنت… (اختياري)', iRoles: [['parent', 'أحد الوالدين أو مقدّم رعاية'], ['teacher', 'معلّم أو معلّمة'], ['aid', 'عامل إغاثة أو دعم'], ['other', 'غير ذلك']],
-      iName: 'اسمك الأول (اختياري)', iEmail: 'بريدك الإلكتروني (اختياري، فقط إذا أردت أن نردّ عليك)',
+      iName: 'اسمك', iEmail: 'بريدك الإلكتروني، لنتمكّن من الردّ عليك',
       iConsent: 'أوافق على أن تستخدم «القمر نفسه» فكرتي لكتابة حكاية.',
       iSend: 'أرسل الفكرة', iSentTitle: 'شكرًا لك.', iSentText: 'وصلتنا فكرتك. يقرأ شخص كل فكرة.',
-      iNeedIdea: 'يُرجى كتابة فكرتك أولًا.', iBadEmail: 'يبدو أن عنوان البريد الإلكتروني غير صحيح. يمكنك أيضًا تركه فارغًا.',
+      iNeedIdea: 'يُرجى كتابة فكرتك أولًا.', iNeedName: 'يُرجى كتابة اسمك.', iNeedEmail: 'يُرجى كتابة بريدك الإلكتروني.', iBadEmail: 'يبدو أن عنوان البريد الإلكتروني غير صحيح.',
       iTooMany: 'شكرًا على كل أفكارك. يُرجى المحاولة مرة أخرى لاحقًا.',
     },
     es: {
@@ -182,7 +182,7 @@
           'Cuando tengas wifi, abre un cuento y toca «Guardar para usar sin internet». Después se podrá escuchar sin internet y sin gastar datos.',
           'Para tener La misma luna en tu teléfono como una aplicación, abre el menú del navegador y elige «Agregar a la pantalla de inicio».',
         ]]],
-        ['Privacidad', ['Sin cuentas, sin anuncios y sin rastreo. No recopilamos nada sobre ti ni sobre tus hijos. Solo contamos totales, como cuántas veces se escucha cada cuento, para saber si La misma luna está ayudando. Los cuentos guardados se quedan en tu teléfono.', 'Si nos envías una idea para un cuento, solo guardamos lo que escribes en el formulario, y tu correo solo si lo das, para poder responderte. Nunca lo compartimos.']],
+        ['Privacidad', ['Sin cuentas, sin anuncios y sin rastreo. No recopilamos nada sobre ti ni sobre tus hijos. Solo contamos totales, como cuántas veces se escucha cada cuento, para saber si La misma luna está ayudando. Los cuentos guardados se quedan en tu teléfono.', 'Si nos envías una idea para un cuento, solo guardamos lo que escribes en el formulario, incluidos tu nombre y tu correo, para poder responderte. Nunca lo compartimos.']],
         ['Seguridad', ['Cada cuento, y cada grabación de voz, lo revisa una persona antes de aparecer aquí. Los cuentos evitan imágenes que den miedo.']],
         ['Para maestros y organizaciones', ['La misma luna es gratis para usar en clases, clubes y sesiones, y gratis para compartir. Los cuentos no tratan de ningún país en particular, así que sirven para niños de cualquier lugar.']],
         ['Presta tu voz', ['Muchas veces los niños se calman mejor con una voz que suena a casa. Si tienes 18 años o más, puedes grabar un cuento en tu propio idioma o acento.']],
@@ -207,10 +207,10 @@
       iLangs: '¿En qué idiomas debería estar?', iOther: 'Otro idioma (opcional)', iOtherPh: 'Por ejemplo: quechua',
       iPlace: '¿Dónde estás tú, o los niños que conoces? (opcional)', iPlacePh: 'Por ejemplo: Bogotá',
       iRole: 'Eres… (opcional)', iRoles: [['parent', 'Madre, padre o cuidador'], ['teacher', 'Docente'], ['aid', 'Trabajador humanitario o de apoyo'], ['other', 'Otra cosa']],
-      iName: 'Tu nombre (opcional)', iEmail: 'Tu correo electrónico (opcional, solo si quieres una respuesta)',
+      iName: 'Tu nombre', iEmail: 'Tu correo electrónico, para poder responderte',
       iConsent: 'Acepto que La misma luna use mi idea para escribir un cuento.',
       iSend: 'Enviar idea', iSentTitle: 'Gracias.', iSentText: 'Recibimos tu idea. Una persona lee cada una.',
-      iNeedIdea: 'Por favor, escribe tu idea primero.', iBadEmail: 'Ese correo no parece correcto. También puedes dejarlo vacío.',
+      iNeedIdea: 'Por favor, escribe tu idea primero.', iNeedName: 'Por favor, escribe tu nombre.', iNeedEmail: 'Por favor, escribe tu correo electrónico.', iBadEmail: 'Ese correo no parece correcto.',
       iTooMany: 'Gracias por todas tus ideas. Por favor, inténtalo más tarde.',
     },
   };
@@ -785,8 +785,8 @@
     const other = el('input', { type: 'text', name: 'otherLang', maxlength: 60, placeholder: t('iOtherPh'), dir: 'auto' });
     const place = el('input', { type: 'text', name: 'place', maxlength: 80, placeholder: t('iPlacePh'), dir: 'auto' });
     const role = el('select', { name: 'role' }, el('option', { value: '' }, '–'), t('iRoles').map(([v, label]) => el('option', { value: v }, label)));
-    const name = el('input', { type: 'text', name: 'name', maxlength: 40, autocomplete: 'given-name', dir: 'auto' });
-    const email = el('input', { type: 'email', name: 'email', maxlength: 200, autocomplete: 'email', dir: 'ltr', inputmode: 'email' });
+    const name = el('input', { type: 'text', name: 'name', maxlength: 80, required: true, autocomplete: 'name', dir: 'auto' });
+    const email = el('input', { type: 'email', name: 'email', maxlength: 200, required: true, autocomplete: 'email', dir: 'ltr', inputmode: 'email' });
     // People never see this field. Automated spam fills it in.
     const trap = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' });
     const adult = el('input', { type: 'checkbox', name: 'adult' });
@@ -811,7 +811,9 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (idea.value.trim().length < 10) return fail('iNeedIdea');
-      if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) return fail('iBadEmail');
+      if (!name.value.trim()) return fail('iNeedName');
+      if (!email.value.trim()) return fail('iNeedEmail');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) return fail('iBadEmail');
       if (!adult.checked || !consent.checked) return fail('needBoxes');
       sendBtn.disabled = true;
       sendBtn.textContent = t('sending');
@@ -827,7 +829,7 @@
         });
         if (!res.ok) {
           const code = (await res.json().catch(() => ({}))).error;
-          throw new Error({ tooMany: 'iTooMany', needIdea: 'iNeedIdea', badEmail: 'iBadEmail', needBoxes: 'needBoxes' }[code] || 'sendFail');
+          throw new Error({ tooMany: 'iTooMany', needIdea: 'iNeedIdea', needName: 'iNeedName', needEmail: 'iNeedEmail', badEmail: 'iBadEmail', needBoxes: 'needBoxes' }[code] || 'sendFail');
         }
         form.replaceWith(el('div', { class: 'notice' }, el('h2', {}, t('iSentTitle')), el('p', {}, t('iSentText'))));
       } catch (err) {

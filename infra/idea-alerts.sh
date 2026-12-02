@@ -88,7 +88,7 @@ policy = {
         "displayName": "Story idea received",
         "conditionMatchedLog": {
             "filter": 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" '
-                      'AND jsonPayload.message="story idea received"',
+                      'AND (jsonPayload.message="story idea received" OR textPayload="story idea received")',
         },
     }],
     "combiner": "OR",
@@ -106,6 +106,6 @@ else:
     print("== Created the story idea alert")
 PY
 echo "== Story ideas the web service received in the last 2 days (UTC times):"
-gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" AND jsonPayload.message="story idea received"' \
+gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" AND (jsonPayload.message="story idea received" OR textPayload="story idea received")' \
   --project "$PROJECT" --freshness=2d --limit=20 --format='value(timestamp)' | sed 's/^/   /' || true
 echo "== DONE: each new story idea now emails $ALERT_EMAIL"

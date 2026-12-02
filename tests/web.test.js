@@ -139,11 +139,28 @@ test('a story idea goes to the private bucket only, and spam is quietly dropped'
   }
 });
 
+test('a story idea needs a name and an email so a person can reply', async () => {
+  const s = await setup();
+  try {
+    const post = (body) => fetch(`${s.base}/api/ideas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const good = { idea: 'A story about a long bus ride to a new town.', name: 'Amal', email: 'amal@example.org', adult: true, consent: true };
+    assert.deepEqual(await (await post({ ...good, name: '  ' })).json(), { error: 'needName' });
+    assert.deepEqual(await (await post({ ...good, email: '' })).json(), { error: 'needEmail' });
+    assert.deepEqual(await s.store.list('state', 'ideas/'), []);
+    assert.equal((await post({ ...good, place: '' })).status, 200);
+    const keys = await s.store.list('state', 'ideas/new/');
+    assert.equal(JSON.parse((await s.store.get('state', keys[0])).toString()).name, 'Amal');
+  } finally {
+    await s.close();
+    await s.cleanup();
+  }
+});
+
 test('story ideas are limited to a few an hour from one address', async () => {
   const s = await setup();
   try {
     const post = () => fetch(`${s.base}/api/ideas`, { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ idea: 'A gentle story about a new street.', adult: true, consent: true }) });
+      body: JSON.stringify({ idea: 'A gentle story about a new street.', name: 'Amal', email: 'amal@example.org', adult: true, consent: true }) });
     for (let i = 0; i < 5; i++) assert.equal((await post()).status, 200);
     assert.equal((await post()).status, 429);
   } finally {

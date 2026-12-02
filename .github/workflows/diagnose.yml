@@ -31,7 +31,7 @@ jobs:
         run: |
           curl -sS -o /dev/null -w 'POST /api/ideas -> HTTP %{http_code}\n' -X POST https://samemoon.world/api/ideas \
             -H 'content-type: application/json' \
-            --data '{"idea":"TEST from Claude checking the email alert. Please delete.","langs":["en"],"name":"Claude test","email":"","adult":true,"consent":true,"pageLang":"en"}'
+            --data '{"idea":"TEST from Claude checking the email alert. Please delete.","langs":["en"],"name":"Claude test","email":"test@samemoon.world","adult":true,"consent":true,"pageLang":"en"}'
           sleep 90
       - name: Requests to the idea form (last 3 days)
         run: |
@@ -39,7 +39,7 @@ jobs:
             --project "$PROJECT" --freshness=3d --limit=50 --format='table(timestamp,httpRequest.requestMethod,httpRequest.status)'
       - name: Ideas logged as received (last 3 days)
         run: |
-          gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" AND jsonPayload.message="story idea received"' \
+          gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="web" AND (jsonPayload.message="story idea received" OR textPayload="story idea received")' \
             --project "$PROJECT" --freshness=3d --limit=50 --format='value(timestamp)'
       - name: Ideas stored
         run: |
